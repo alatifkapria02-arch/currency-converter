@@ -1,0 +1,154 @@
+<div class="container">
+
+  <mat-card class="converter-card">
+
+    <h1 class="title">Currency Converter</h1>
+
+    <!-- Amount -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Amount</mat-label>
+
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="amount"
+        placeholder="Enter amount"
+      />
+    </mat-form-field>
+
+    <!-- From Currency -->
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>From Currency</mat-label>
+
+      <mat-select [(ngModel)]="fromCurrency">
+
+        <mat-option
+          *ngFor="let currency of currencies"
+          [value]="currency"
+        >
+          {{ currency }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+    <!-- Swap Button -->
+    <div class="swap-container">
+
+      <button
+        mat-mini-fab
+        color="primary"
+        (click)="swapCurrencies()"
+      >
+        <mat-icon>swap_vert</mat-icon>
+      </button>
+
+    </div>
+
+    <!-- To Currency -->
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>To Currency</mat-label>
+
+      <mat-select [(ngModel)]="toCurrency">
+
+        <mat-option
+          *ngFor="let currency of currencies"
+          [value]="currency"
+        >
+          {{ currency }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+    Date Picker
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>Select Historical Date</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [(ngModel)]="selectedDate"
+      />
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker"
+      ></mat-datepicker-toggle>
+
+      <mat-datepicker #picker></mat-datepicker>
+
+    </mat-form-field>
+
+    <!-- Convert Button -->
+    <button
+      mat-raised-button
+      color="primary"
+      class="full-width convert-btn"
+      (click)="convertCurrency()"
+      [disabled]="loading"
+    >
+      Convert Currency
+    </button>
+
+    <!-- Loader -->
+    <div class="loader" *ngIf="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <!-- Result -->
+  <mat-card class="result-card" *ngIf="convertedAmount != null ">
+
+  <h2>Converted Amount</h2>
+
+  <p>
+    {{ amount }} {{ fromCurrency }}
+    =
+  </p>
+
+  <h1 style="color:#1976d2;">
+    {{ convertedAmount | number:'1.2-2' }} {{ toCurrency }}
+  </h1>
+
+</mat-card>
+  </mat-card>
+
+  <!-- History Section -->
+  <div class="history-section">
+
+    <h2>Conversion History</h2>
+
+    <mat-card
+      class="history-card"
+      *ngFor="let item of history"
+    >
+
+      <p>
+        <strong>{{ item.amount }}</strong>
+        {{ item.from }}
+        →
+        {{ item.to }}
+      </p>
+
+      <h3>
+        {{ item.result | number:'1.2-2' }}
+      </h3>
+
+      <small>
+        {{ item.date | date:'medium' }}
+      </small>
+
+      <p *ngIf="item.historicalDate">
+  Historical:
+  {{ item.historicalDate | date:'mediumDate' }}
+</p>
+    </mat-card>
+
+  </div>
+
+</div>
